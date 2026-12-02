@@ -147,6 +147,7 @@ function pad(num: number): string {
             [minDate]="minDate"
             [maxDate]="maxDate"
             [disableWeekend]="disableWeekend"
+            [isDateDisabled]="isDateDisabled"
             [value]="pickerValue"
             [disabled]="dateInputs.disabled"
             (change)="handlePickDate($event)"
@@ -214,6 +215,7 @@ export class PdkDateInputComponent implements ControlValueAccessor, FormFieldCon
 
   @Input() minDate?: string;
   @Input() maxDate?: string;
+  @Input() isDateDisabled?: (date: Date) => boolean;
   @Input() hasError = false;
   @Input() set picker(on: unknown) {
     this.hasPicker = coerceBooleanProperty(on);

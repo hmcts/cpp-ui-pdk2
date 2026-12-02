@@ -37,6 +37,7 @@ import { PdkDatePickerComponent } from './date-picker.component';
         [maxDate]="maxDate"
         [pastDate]="pastDate"
         [disableWeekend]="disableWeekend"
+        [isDateDisabled]="isDateDisabled"
         [value]="value"
         (blur)="didOpenPicker = false"
         (change)="handleSelectDate($event)"
@@ -58,6 +59,7 @@ export class PdkDatePickerToggleComponent {
   @Input() value?: Date;
   @Input() disabled = false;
   @Input() disableWeekend = false;
+  @Input() isDateDisabled?: (date: Date) => boolean;
   @Output() change = new EventEmitter<string>();
 
   didOpenPicker = false;
