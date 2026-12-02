@@ -70,7 +70,7 @@ import { PdkVisuallyHiddenDirective } from '../core';
           [attr.id]="suggestionsContainerId"
           class="pdk-autosuggest__suggestions-container"
           [pdk-input-width]="inputWidth"
-          (mousedown)="handlePanelMousedown()"
+          (mousedown)="handlePanelMousedown($event)"
           [class.pdk-autosuggest__suggestions-container--open]="
             didOpenSuggestions && sections.length !== 0
           "
@@ -263,8 +263,10 @@ export class PdkAutosuggestComponent<T = unknown>
     return false;
   }
 
-  handlePanelMousedown() {
-    this.didPressInsidePanel = true;
+  handlePanelMousedown(event: MouseEvent) {
+    if (event.target === event.currentTarget) {
+      this.didPressInsidePanel = true;
+    }
   }
 
   private scrollHighlightedIntoView() {
@@ -347,6 +349,7 @@ export class PdkAutosuggestComponent<T = unknown>
       this.propagateChange(suggestion);
     }
     controlRef.nativeElement.focus();
+    controlRef.nativeElement.scrollIntoView({ block: 'nearest' });
     this.closeSuggestions();
   }
 
