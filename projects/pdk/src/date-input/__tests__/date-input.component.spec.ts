@@ -170,3 +170,74 @@ class DateInputTestComponent {
   blur: Function;
   focus: Function;
 }
+
+describe('pdk-date-input with picker', () => {
+  let fixture: ComponentFixture<DateInputPickerTestComponent>;
+
+  beforeEach(fakeAsync(() => {
+    fixture = TestBed.createComponent(DateInputPickerTestComponent);
+    fixture.componentInstance.model = '2026-12-07';
+    fixture.detectChanges();
+    tick();
+  }));
+
+  function openPicker() {
+    fixture.debugElement.query(By.css('.pdk-date-picker__toggle')).nativeElement.click();
+    fixture.detectChanges();
+  }
+
+  function getEnabledDays(): string[] {
+    return fixture.debugElement
+      .queryAll(By.css('.date-picker-grid__day:not(.date-picker-grid__day--disabled)'))
+      .map((day) => day.nativeElement.textContent.trim());
+  }
+
+  describe('isDateDisabled', () => {
+    it('should disable the dates matched by `isDateDisabled` in the date picker', () => {
+      fixture.componentInstance.isDateDisabled = (date: Date) => date.getDay() !== 1;
+      fixture.detectChanges();
+
+      openPicker();
+
+      expect(getEnabledDays()).toEqual(['7', '14', '21', '28']);
+    });
+
+    it('should combine `isDateDisabled` with `minDate` in the date picker', () => {
+      fixture.componentInstance.isDateDisabled = (date: Date) => date.getDay() !== 1;
+      fixture.componentInstance.minDate = '2026-12-14';
+      fixture.detectChanges();
+
+      openPicker();
+
+      expect(getEnabledDays()).toEqual(['14', '21', '28']);
+    });
+
+    it('should not disable any dates in the date picker when `isDateDisabled` is not set', () => {
+      openPicker();
+
+      expect(getEnabledDays().length).toEqual(31);
+    });
+  });
+});
+
+@Component({
+  selector: 'pdk-date-input-test',
+  template: `
+    <form>
+      <pdk-date-input
+        name="date"
+        picker
+        [minDate]="minDate"
+        [isDateDisabled]="isDateDisabled"
+        [ngModel]="model"
+      >
+      </pdk-date-input>
+    </form>
+  `,
+  imports: [PdkDateInput, FormsModule]
+})
+class DateInputPickerTestComponent {
+  model: string;
+  minDate: string;
+  isDateDisabled: (date: Date) => boolean;
+}

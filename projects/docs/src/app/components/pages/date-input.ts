@@ -80,6 +80,10 @@ const markup = `
         When <code docs-code>true</code>, validates that the entered date is a week date and
         disables weekend dates in the date picker.
       </docs-props-list-item>
+      <docs-props-list-item name="isDateDisabled" type="function">
+        A function which, when passed a <code docs-code>Date</code>, returns a boolean to indicate
+        the disabled status in the calendar.
+      </docs-props-list-item>
       <docs-props-list-item name="picker" type="boolean" defaultValue="false">
         When <code docs-code>true</code>, show the date picker.
       </docs-props-list-item>
