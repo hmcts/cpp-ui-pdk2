@@ -2,8 +2,9 @@ import { Injectable } from '@angular/core';
 import { ModalService } from '@cpp/pdk';
 import { WarningModalComponent, WarningModalData } from '../warning-modal.component';
 
-// WOFD: Application for a warrant for further detention
-const WOFD_APPLICATION_CODES = ['PL84501', 'PL84502'];
+// This needs to be revisited. Hardcoding the application codes
+// here makes it difficult to maintain as the list keeps growing.
+const WOFD_APPLICATION_CODES = ['PL84501', 'PL84502', 'NS23501', 'NS23502'];
 
 @Injectable({
   providedIn: 'root'
